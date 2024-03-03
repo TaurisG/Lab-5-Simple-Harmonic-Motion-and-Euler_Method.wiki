@@ -39,6 +39,22 @@ newpos = position - meanpos
 ```
 
 ### Visualizing and Analyzing the Data
+Here we have the code for the plot:
+```python
+plt.figure(figsize=(8,6))
+plt.plot(time,position,'k-',markersize=3,label='Position v Time')
+plt.title('Position v Time')
+plt.xlabel('Time (s)')
+plt.ylabel('Position (m)')
+plt.legend()
+```
+
+We also need to find the parameters for the analytic solution, where A is the amplitude, T is the period, and omega is $\omega$:
+```python
+A = 0.59 
+T = 1.25 
+omega = (2*np.pi)/(T)
+```
 
 ## Part 2
 
