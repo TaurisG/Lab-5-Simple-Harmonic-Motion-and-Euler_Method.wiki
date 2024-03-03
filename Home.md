@@ -12,6 +12,31 @@ Once the GoDirect Motion observer is connected to the laptop via Bluetooth, we p
 When everything is set up, we lift the weight above its equilibrium position and drop it. The observer should calculate the data on its own.
 
 ### Uploading Data
+Using the built-in snippets, we can find the code to upload our data from our computer:
+```python
+from google.colab import files
+
+uploaded = files.upload()
+
+for fn in uploaded.keys():
+  print('User uploaded file "{name}" with length {length} bytes'.format(
+      name=fn, length=len(uploaded[fn])))
+```
+
+Below is the code for reading in our data file from before, categorizing all of the data for us to use.
+```python
+from astropy.table import Table
+data = Table.read("csv-export.csv")
+```
+
+The code below is used to save our time and position data for later. We also subtract the average position from the original position data. 
+```python
+time = data['Data Set 3:Time(s)']
+position = data['Data Set 3:Position(m)']
+
+meanpos = np.mean(position)
+newpos = position - meanpos
+```
 
 ### Visualizing and Analyzing the Data
 
