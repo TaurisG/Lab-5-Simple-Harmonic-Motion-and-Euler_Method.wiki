@@ -7,6 +7,9 @@ Using the general solution $x(t) = Acos(\omega t - \phi)$, we will determine the
 
 ## Part 1
 ### Collecting Data
+To collect our data we set up the weighted stand on the table and hooked the spring on the hanging rod, connecting the 100g weight on the bottom of the spring.
+Once the GoDirect Motion observer is connected to the laptop via Bluetooth, we place it directly below the weight.
+When everything is set up, we lift the weight above its equilibrium position and drop it. The observer should calculate the data on its own.
 
 ### Uploading Data
 
