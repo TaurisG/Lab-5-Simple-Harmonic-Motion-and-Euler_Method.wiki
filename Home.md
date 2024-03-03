@@ -56,6 +56,42 @@ T = 1.25
 omega = (2*np.pi)/(T)
 ```
 
+Next, we need to create a function to calculate the position of our simple harmonic oscillator;
+```python
+def SHOposition(A,omega,phi,time):
+  pos = np.zeros(len(time))
+  for i in range(len(time)):
+    pos[i] = A*np.cos((omega*time[i])-phi)
+  return pos
+```
+
+and run it:
+```python
+phi = -.3
+SHO = SHOposition(A,omega,phi,time)
+```
+We can determine what $\phi$ is through trial and error.
+
+Once we have our data ready, we can plot everything
+```python
+plt.figure(figsize=(8,6))
+plt.plot(time,newpos,'ko',markersize=3,label='Position v Time')
+plt.plot(time,SHO,'b-',markersize=3,label='SHO Position')
+plt.title('Position v Time')
+plt.xlabel('Time (s)')
+plt.ylabel('Position (m)')
+plt.legend()
+```
+
+Finally, we calculate the spring constant and the initial conditions from the data.
+```python
+m = .1
+k = (omega**2)*m
+x0 = newpos[0]
+a = data['Data Set 3:Velocity(m/s)']
+v0 = a[0]
+```
+
 ## Part 2
 
 ### Necessary Functions
