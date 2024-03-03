@@ -1,5 +1,5 @@
 # Goal
-The goal of our lab is to collect and plot data for the position of an oscillating mass on a string as a function of time using the general solution $ x(t) = Acos(\omega t - \phi)$ 
+The goal of our lab is to collect and plot data for the position of an oscillating mass on a string as a function of time using the general solution $x(t) = Acos(\omega t - \phi)$ 
 
 # Overview
 
