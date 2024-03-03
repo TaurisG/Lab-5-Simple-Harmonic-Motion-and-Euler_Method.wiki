@@ -163,6 +163,48 @@ plt.plot(t,SHO,'b-',markersize=3,label='SHO Position')
 ```
 
 ### Conservation of Energy
-To calculate the amount of energy in a mechanical system  we use the equation $E = KE + PE$, also written as $E = \frac{1}{2}m{v_x}^2 + \frac{1}{2}kx^2$
+To calculate the amount of energy in a mechanical system  we use the equation $E = KE + PE$, also written as $E = \frac{1}{2}m{v_x}^2 + \frac{1}{2}kx^2$:
+```python
+En = ((1/2)*m*(vel**2)) + ((1/2)*k*(pos**2))
+```
+
+We can use the equation to plot the change of energy in the system over time:
+```python
+plt.figure()
+plt.plot(t,En,'go',markersize=3,label='Energy v Time')
+plt.title('Energy vs Time')
+plt.xlabel('Time (s)')
+plt.ylabel('Energy (J)')
+plt.legend()
+```
+
+Given the data, it seems like our Euler solution doesn't conserve energy as the total energy in the system seems to increase over time. Thus, the Euler method may not be the best approach to modeling oscillatory motion as the energy in the system should be constant, becoming either kinetic or potential energy at different points in time. 
 
 ### Euler-Cromer Solution
+Here we'll adjust the calculate function to use Euler-Cromer instead of the original Euler method to determine which is better for modeling simple harmonic oscillators.
+```python
+def euler_cromer_calculate(t,pos,vel,k,m,dt):
+  for i in range(1,len(pos)):
+    vel[i] = vel[i-1] + acceleration(k,m,pos[i-1])*dt
+    pos[i] = pos[i-1] + vel[i]*dt
+    t[i] = t[i-1] + dt
+  return t,pos,vel
+```
+
+We'll plot a new energy v time and position v time graph using the new calculate function:
+```python
+En = ((1/2)*m*(vel**2)) + ((1/2)*k*(pos**2))
+
+plt.figure()
+plt.plot(t,En,'go',markersize=3,label='Energy v Time')
+plt.title('Energy and Position vs Time')
+plt.ylabel('Energy (J) / Position (m)')
+plt.xlabel('Time (s)')
+plt.legend()
+
+plt.plot(t,pos,'k-',markersize=3,label='Pos v Time')
+plt.xlabel('Time (s)')
+plt.legend()
+```
+
+A slight change in how the position and velocity are calculated is all that's changed between Euler and Euler-Cromer. Despite such a small change, the energy is properly conserved in the model, making it a much better method for modeling oscillatory motion.
