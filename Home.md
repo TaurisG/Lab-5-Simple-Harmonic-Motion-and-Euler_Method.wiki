@@ -93,9 +93,76 @@ v0 = a[0]
 ```
 
 ## Part 2
-
 ### Necessary Functions
+To properly model our position function, we'll need a handful of functions to get our data situated. We'll need the acceleration function:
+```python
+def acceleration(k,m,dx):
+  a = (-k*dx)/(m)
+  return a
+```
+
+The analytic solution from Part 1:
+```python
+# overplot your analytic solution from Part 1
+
+def SHOposition(A,omega,phi,time):
+  pos = np.zeros(len(time))
+  for i in range(len(time)):
+    pos[i] = A*np.cos((omega*time[i])-phi)
+  return pos
+```
+
+Our Initialize function:
+```python
+def initialize(x0,v0,tmax,dt):
+  nsteps = int(tmax/dt)
+  t = np.zeros(nsteps)
+  pos = np.zeros(nsteps)
+  pos[0] = x0
+  vel = np.zeros(nsteps)
+  vel[0] = v0
+  return t,pos,vel
+```
+
+and our Calculate function:
+```python
+def calculate(t,pos,vel,k,m,dt):
+  for i in range(1,len(pos)):
+    pos[i] = pos[i-1] + vel[i-1]*dt
+    vel[i] = vel[i-1] + acceleration(k,m,pos[i-1])*dt
+    t[i] = t[i-1] + dt
+  return t,pos,vel
+```
+
+Once we have all of our functions complete, we can write out the main program using the constants from Part 1:
+```python
+x0 = 0.5876
+vx0 = -1.323
+A = 0.59
+m = .1
+k = 2.52662
+T = 1.25
+omega = (2*np.pi)/(T)
+phi = -.3
+
+dt = T/100
+tmax = T*5
+
+t,pos,vel = initialize(x0,vx0,tmax,dt)
+t,pos,vel = calculate(t,pos,vel,k,m,dt)
+
+plt.figure(figsize=(8,6))
+plt.plot(t,pos,'r-',markersize=3,label='Pos v Time')
+plt.title('Position vs Time')
+plt.ylabel('Position (m)')
+plt.xlabel('Time (s)')
+plt.legend()
+
+SHO = SHOposition(A,omega,phi,t)
+plt.plot(t,SHO,'b-',markersize=3,label='SHO Position')
+```
 
 ### Conservation of Energy
+To calculate the amount of energy in a mechanical system  we use the equation $E = KE + PE$, also written as $E = \frac{1}{2}m{v_x}^2 + \frac{1}{2}kx^2$
 
 ### Euler-Cromer Solution
